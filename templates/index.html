@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Advanced GPA Calculator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>GPA Calculator</h1>
+        <form method="POST">
+            <div id="subjects-wrapper">
+                <div class="row">
+                    <input type="number" name="marks[]" placeholder="Marks" required>
+                    <input type="number" name="credit[]" placeholder="Credits" required>
+                </div>
+            </div>
+            <div class="btn-group">
+                <button type="button" onclick="addRow()" class="add-btn">+ Add Subject</button>
+                <button type="submit" class="calc-btn">Calculate</button>
+            </div>
+        </form>
+
+        {% if result %}
+        <div class="result-card">
+            <h3>Final Result</h3>
+            <hr>
+            <p>Total Obtained Marks: <strong>{{ result.total_marks }}</strong></p>
+            <p>GPA: <strong style="color: #007BFF;">{{ result.gpa }}</strong></p>
+            <p>Final Grade: <strong id="grade-val">{{ result.grade }}</strong></p>
+        </div>
+        {% endif %}
+    </div>
+
+    <script>
+        function addRow() {
+            const wrapper = document.getElementById('subjects-wrapper');
+            const div = document.createElement('div');
+            div.className = 'row';
+            div.innerHTML = '<input type="number" name="marks[]" placeholder="Marks" required> <input type="number" name="credit[]" placeholder="Credits" required>';
+            wrapper.appendChild(div);
+        }
+    </script>
+</body>
+</html>
